@@ -1,5 +1,5 @@
 """
-Kurasi regulasi untuk RAG (tanpa perlu DB Browser).
+Kurasi regulasi untuk RAG 
 
 Contoh:
     python curate.py cari "Perlindungan Konsumen"
@@ -19,8 +19,8 @@ def show(rows):
         return
     for r in rows:
         tanda = "✔" if r["dipakai"] else " "
-        print(f"[{tanda}] id={r['id']:<4} {r['tahun'] or '-':<5} {r['jenis'] or '-':<22} "
-              f"{r['nomor']:<22} {r['judul']}")
+        print(f"[{tanda}] id={r['id']:<4} | {r['tahun'] or '-':<4} | {r['jenis'] or '-':<18} | "
+              f"{r['nomor']:<20} | {r['judul']}")
     print(f"\n{len(rows)} baris")
 
 

@@ -1,18 +1,5 @@
 """
-Tahap 3: Buka halaman detail + download PDF, HANYA untuk regulasi dipakai = 1.
 
-Setup (sekali):
-    pip install requests beautifulsoup4
-
-Jalankan:
-    python scrape_detail.py            # yang belum pernah di-scrape detailnya
-    python scrape_detail.py --ulang    # scrape ulang semua yang dipakai = 1
-
-Output:
-    data/raw/utama/*.pdf     -> teks lengkap regulasi (dipakai untuk RAG)
-    data/raw/abstrak/*.pdf
-    data/raw/faq/*.pdf       -> bahan pertanyaan evaluasi
-    + kolom subsektor, tanggal_berlaku, abstrak, catatan, pdf_path, pdf_hash di DB
 """
 import argparse
 import hashlib
@@ -80,6 +67,8 @@ def classify(filename):
         return "abstrak"
     if name.startswith("faq"):
         return "faq"
+    if name.startswith("ringkasan"):
+        return "ringkasan"  # ringkasan resmi OJK, bukan teks regulasi
     return "utama"
 
 
