@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.env
+data/ojk.db
+data/raw/
+data/eda/
